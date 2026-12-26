@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adam Bakery | مخبز آدم — Muscat, Oman</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #0f5a57;
+      --teal-dark: #0a3f3d;
+      --gold: #c99642;
+      --cream: #f8f3ea;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --line: #e4ddd0;
+    }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+    .preview-note {
+      background: var(--gold);
+      color: #1f2933;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+    }
+
+    header {
+      background: var(--teal-dark);
+      color: #ffffff;
+      padding: 14px 0;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand-main { font-size: 20px; font-weight: 800; letter-spacing: 0.3px; }
+    .brand-main span { color: var(--gold); }
+    .brand-sub { font-size: 12px; color: #cbd5d3; }
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+    .lang-btn {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid var(--gold);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .order-btn {
+      background: var(--gold);
+      color: #1f2933;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .hero {
+      background: linear-gradient(155deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: #ffffff;
+      padding: 58px 0 64px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(201, 150, 66, 0.2);
+      border: 1px solid var(--gold);
+      color: #f6dfb2;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: 36px; line-height: 1.25; margin-bottom: 12px; }
+    .hero p {
+      font-size: 17px;
+      color: #e2ebe9;
+      max-width: 620px;
+      margin: 0 auto 26px;
+    }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--gold);
+      color: #1f2933;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      display: inline-block;
+    }
+    .btn-ghost {
+      border: 2px solid #e2ebe9;
+      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-block;
+    }
+
+    .trust {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--teal-dark);
+      font-size: 14px;
+    }
+
+    section { padding: 50px 0; }
+    .title { text-align: center; font-size: 27px; color: var(--teal-dark); margin-bottom: 6px; }
+    .subtitle { text-align: center; color: var(--muted); margin-bottom: 30px; font-size: 15px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 3px 10px rgba(10, 63, 61, 0.05);
+    }
+    .card h3 { color: var(--teal-dark); font-size: 18px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .branch {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .branch h3 { color: var(--teal); font-size: 19px; margin-bottom: 8px; }
+    .branch p { color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+    .branch-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .btn-soft {
+      background: var(--cream);
+      color: var(--teal-dark);
+      border: 1px solid var(--line);
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .form-box {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 26px;
+    }
+    label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 5px; color: var(--teal-dark); }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd2d9;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-family: inherit;
+      font-size: 15px;
+    }
+    #doneMsg {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      background: #e6f4f1;
+      color: #0a3f3d;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    footer {
+      background: var(--teal-dark);
+      color: #cbd5d3;
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 13px;
+    }
+    footer a { color: var(--gold); font-weight: 700; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 27px; }
+      .hero { padding: 44px 0 50px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-note" data-en="Demo Concept Preview prepared for Adam Bakery · Live menu prices, photos &amp; custom domain added upon approval" data-ar="نموذج تجريبي مخصص لمخبز آدم · يتم إضافة الأسعار والصور والدومين الرسمي عند الاعتماد">
+    Demo Concept Preview prepared for Adam Bakery · Live menu prices, photos &amp; custom domain added upon approval
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-main" data-en="Adam <span>Bakery</span>" data-ar="مخبز <span>آدم</span>">Adam <span>Bakery</span></div>
+        <div class="brand-sub" data-en="Bakery &amp; Pastry · Muscat, Oman" data-ar="مخبز وحلويات · مسقط، عُمان">Bakery &amp; Pastry · Muscat, Oman</div>
+      </div>
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-btn" type="button">العربية</button>
+        <a class="order-btn" href="#branches" data-en="Order" data-ar="اطلب">Order</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <div class="badge" data-en="اعطِ الخُبز لخبازه · Fresh Daily Since Day One" data-ar="اعطِ الخُبز لخبازه · مخبوز طازج يومياً">اعطِ الخُبز لخبازه · Fresh Daily Since Day One</div>
+      <h1 data-en="Freshly Baked Every Morning in Muscat" data-ar="مخبوزات طازجة كل صباح في مسقط">Freshly Baked Every Morning in Muscat</h1>
+      <p data-en="From warm manakeesh and falafel sandwiches to flaky croissants, sourdough, and fateer — baked fresh across Azaiba and Mawaleh South." data-ar="من المناقيش الساخنة وسندويشات الفلافل إلى الكرواسون والساوردو والفطير — تُخبز طازجة يومياً في العذيبة والموالح الجنوبية.">
+        From warm manakeesh and falafel sandwiches to flaky croissants, sourdough, and fateer — baked fresh across Azaiba and Mawaleh South.
+      </p>
+      <div class="cta-row">
+        <a class="btn-gold" href="https://wa.me/96898940940" target="_blank" rel="noopener" data-en="Order on WhatsApp" data-ar="اطلب عبر واتساب">Order on WhatsApp</a>
+        <a class="btn-ghost" href="#menu" data-en="Explore Menu" data-ar="تصفح القائمة">Explore Menu</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div class="container trust-grid">
+      <div data-en="&#9733; 4.5★ · 1,463+ Reviews" data-ar="&#9733; ٤.٥★ · +١٬٤٦٣ تقييم">&#9733; 4.5★ · 1,463+ Reviews</div>
+      <div data-en="&#128205; 2 Muscat Branches" data-ar="&#128205; فرعان في مسقط">&#128205; 2 Muscat Branches</div>
+      <div data-en="&#128338; Open 6:00 AM – 12:00 AM" data-ar="&#128338; يومياً 6 ص – 12 م">&#128338; Open 6:00 AM – 12:00 AM</div>
+      <div data-en="&#128666; Delivery on Talabat" data-ar="&#128666; التوصيل عبر طلبات">&#128666; Delivery on Talabat</div>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="container">
+      <h2 class="title" data-en="Our Bakery Favorites" data-ar="الأكثر طلباً في مخبز آدم">Our Bakery Favorites</h2>
+      <p class="subtitle" data-en="Tap any branch below or reach us on WhatsApp for today's menu and prices." data-ar="تواصل معنا عبر واتساب لمعرفة القائمة والأسعار المتوفرة اليوم.">Tap any branch below or reach us on WhatsApp for today's menu and prices.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-en="Fresh Manakeesh" data-ar="مناقيش طازجة">Fresh Manakeesh</h3>
+          <p data-en="Oven-baked favorites made fresh throughout the day — a Muscat customer favorite." data-ar="مناقيش طازجة من الفرن مباشرة طوال اليوم — من أكثر الطلبات تفضيلاً لدى زبائننا.">Oven-baked favorites made fresh throughout the day — a Muscat customer favorite.</p>
+        </div>
+        <div class="card">
+          <h3 data-en="Falafel Sandwiches" data-ar="سندويشات فلافل">Falafel Sandwiches</h3>
+          <p data-en="Warm, hearty sandwiches prepared fresh for breakfast, lunch, or late-night cravings." data-ar="سندويشات طازجة وشهية مثالية للإفطار والغداء أو العشاء.">Warm, hearty sandwiches prepared fresh for breakfast, lunch, or late-night cravings.</p>
+        </div>
+        <div class="card">
+          <h3 data-en="Croissants &amp; Pastries" data-ar="كرواسون ومعجنات">Croissants &amp; Pastries</h3>
+          <p data-en="Buttery croissants and sweet bakery treats including chocolate-filled favorites." data-ar="كرواسون هش وحلويات مخبوزة يومياً بما فيها خيارات الشوكولاتة.">Buttery croissants and sweet bakery treats including chocolate-filled favorites.</p>
+        </div>
+        <div class="card">
+          <h3 data-en="Traditional Fateer" data-ar="فطير">Traditional Fateer</h3>
+          <p data-en="Golden, fresh-baked fateer prepared to order using authentic bakery craft." data-ar="فطير طازج وذهبي يُحضّر بعناية وإتقان.">Golden, fresh-baked fateer prepared to order using authentic bakery craft.</p>
+        </div>
+        <div class="card">
+          <h3 data-en="French &amp; Sourdough Bread" data-ar="خبز فرنسي وساوردو">French &amp; Sourdough Bread</h3>
+          <p data-en="Crisp crusts and soft interiors baked daily for homes, cafes, and restaurants." data-ar="خبز طازج يومياً بقشرة مقرمشة ولب طري للمنازل والمقاهي والمطاعم.">Crisp crusts and soft interiors baked daily for homes, cafes, and restaurants.</p>
+        </div>
+        <div class="card">
+          <h3 data-en="Whole Wheat Selection" data-ar="منتجات القمح الكامل">Whole Wheat Selection</h3>
+          <p data-en="Wholesome whole-wheat breads and burger buns crafted for everyday nutrition." data-ar="خبز وبرغر بالقمح الكامل محضّر طازجاً لخيار صحي يومي.">Wholesome whole-wheat breads and burger buns crafted for everyday nutrition.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="branches" style="background: #efe8db;">
+    <div class="container">
+      <h2 class="title" data-en="Visit Our Branches" data-ar="فروعنا في مسقط">Visit Our Branches</h2>
+      <p class="subtitle" data-en="Open daily 6:00 AM – 12:00 AM · Delivery available until 1:00 AM" data-ar="مفتوح يومياً 6:00 صباحاً – 12:00 منتصف الليل · التوصيل حتى 1:00 صباحاً">Open daily 6:00 AM – 12:00 AM · Delivery available until 1:00 AM</p>
+      <div class="grid-2">
+        <div class="branch">
+          <h3 data-en="Main Branch — Azaiba (Athaiba)" data-ar="الفرع الرئيسي — العذيبة">Main Branch — Azaiba (Athaiba)</h3>
+          <p data-en="Facing Suqoon Apartments, Muscat" data-ar="مقابل شقق سكون، العذيبة، مسقط">Facing Suqoon Apartments, Muscat</p>
+          <p>&#128222; <span dir="ltr">+968 98 940 940</span></p>
+          <div class="branch-btns">
+            <a class="btn-teal" href="https://wa.me/96898940940" target="_blank" rel="noopener" data-en="WhatsApp" data-ar="واتساب">WhatsApp</a>
+            <a class="btn-soft" href="tel:+96898940940" data-en="Call" data-ar="اتصال">Call</a>
+            <a class="btn-soft" href="https://www.google.com/maps/search/?api=1&query=Adam+Bakery+Azaiba+Muscat+Oman" target="_blank" rel="noopener" data-en="Directions" data-ar="الاتجاهات">Directions</a>
+          </div>
+        </div>
+        <div class="branch">
+          <h3 data-en="2nd Branch — Mawaleh South" data-ar="الفرع الثاني — الموالح الجنوبية">2nd Branch — Mawaleh South</h3>
+          <p data-en="Behind Holiday Inn, Muscat" data-ar="خلف فندق هوليداي إن، الموالح الجنوبية، مسقط">Behind Holiday Inn, Muscat</p>
+          <p>&#128222; <span dir="ltr">+968 98 940 840</span></p>
+          <div class="branch-btns">
+            <a class="btn-teal" href="https://wa.me/96898940840" target="_blank" rel="noopener" data-en="WhatsApp" data-ar="واتساب">WhatsApp</a>
+            <a class="btn-soft" href="tel:+96898940840" data-en="Call" data-ar="اتصال">Call</a>
+            <a class="btn-soft" href="https://www.google.com/maps/search/?api=1&query=Adam+Bakery+Mawaleh+South+Muscat+Oman" target="_blank" rel="noopener" data-en="Directions" data-ar="الاتجاهات">Directions</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catering">
+    <div class="container">
+      <h2 class="title" data-en="Bulk &amp; Event Orders" data-ar="طلبات الجملة والمناسبات">Bulk &amp; Event Orders</h2>
+      <p class="subtitle" data-en="Planning an office breakfast, gathering, or cafe supply? Send a quick inquiry." data-ar="هل لديك إفطار عمل أو مناسبة أو طلب توريد لمقهى؟ أرسل طلبك السريع.">Planning an office breakfast, gathering, or cafe supply? Send a quick inquiry.</p>
+      <div class="form-box">
+        <form id="inquiryForm">
+          <label for="cname" data-en="Your Name" data-ar="الاسم">Your Name</label>
+          <input id="cname" type="text" required>
+          <label for="cphone" data-en="Phone / WhatsApp" data-ar="رقم الهاتف / واتساب">Phone / WhatsApp</label>
+          <input id="cphone" type="tel" required>
+          <label for="cbranch" data-en="Preferred Branch" data-ar="الفرع المفضل">Preferred Branch</label>
+          <select id="cbranch">
+            <option value="azaiba" data-en="Azaiba (Main Branch)" data-ar="العذيبة (الفرع الرئيسي)">Azaiba (Main Branch)</option>
+            <option value="mawaleh" data-en="Mawaleh South (2nd Branch)" data-ar="الموالح الجنوبية (الفرع الثاني)">Mawaleh South (2nd Branch)</option>
+          </select>
+          <label for="cdetails" data-en="Items &amp; Quantity" data-ar="الأصناف والكمية">Items &amp; Quantity</label>
+          <textarea id="cdetails" rows="3" required></textarea>
+          <button type="submit" class="btn-gold" style="width:100%;" data-en="Send Inquiry" data-ar="إرسال الطلب">Send Inquiry</button>
+        </form>
+        <div id="doneMsg" data-en="Preview Mode: On the live website, this inquiry goes directly to your branch WhatsApp or email." data-ar="وضع المعاينة: في الموقع الرسمي يصل هذا الطلب مباشرة إلى واتساب الفرع أو البريد الإلكتروني.">
+          Preview Mode: On the live website, this inquiry goes directly to your branch WhatsApp or email.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div style="margin-bottom: 6px;">
+        <span data-en="Follow us on Instagram:" data-ar="تابعونا على إنستغرام:">Follow us on Instagram:</span>
+        <a href="https://www.instagram.com/adambakery_om/" target="_blank" rel="noopener">@adambakery_om</a>
+      </div>
+      <div data-en="&copy; 2026 Adam Bakery · Muscat, Oman" data-ar="&copy; 2026 مخبز آدم · مسقط، عُمان">&copy; 2026 Adam Bakery · Muscat, Oman</div>
+    </div>
+  </footer>
+
+  <script>
+    var currentLang = "en";
+    var toggleBtn = document.getElementById("langToggle");
+
+    toggleBtn.addEventListener("click", function () {
+      currentLang = currentLang === "en" ? "ar" : "en";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      toggleBtn.textContent = currentLang === "en" ? "العربية" : "English";
+
+      var nodes = document.querySelectorAll("[data-en][data-ar]");
+      for (var i = 0; i < nodes.length; i++) {
+        nodes[i].innerHTML = nodes[i].getAttribute("data-" + currentLang);
+      }
+    });
+
+    document.getElementById("inquiryForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("doneMsg").style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
