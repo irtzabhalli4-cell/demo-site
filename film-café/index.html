@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FILM CAFÉ | فيـلم كافيه — Azaiba, Muscat</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --forest: #0d1d16;
+      --forest-mid: #162a20;
+      --walnut: #2b1a12;
+      --walnut-warm: #42281b;
+      --sage: #68795d;
+      --sage-soft: #eef1ea;
+      --amber: #d4a259;
+      --cream: #f1e9d8;
+      --paper: #f7f3eb;
+      --ink: #211a16;
+      --muted: #5c534a;
+      --line: #d9d0be;
+    }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+
+    .preview-strip {
+      background: var(--amber);
+      color: var(--walnut);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+    }
+
+    header {
+      background: var(--forest);
+      color: var(--cream);
+      border-bottom: 2px solid var(--walnut-warm);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; flex-direction: column; line-height: 1.1; }
+    .wordmark {
+      font-family: "Arial Narrow", Impact, "Segoe UI", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--cream);
+    }
+    .wordmark-sub {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--amber);
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+    html[lang="ar"] .wordmark,
+    html[lang="ar"] .wordmark-sub,
+    html[lang="ar"] .sign-title,
+    html[lang="ar"] .sign-sub,
+    html[lang="ar"] .eyebrow {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      letter-spacing: 0;
+    }
+    .nav-right { display: flex; gap: 8px; align-items: center; }
+    .lang-btn {
+      background: transparent;
+      border: 1.5px solid var(--amber);
+      color: var(--cream);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-cta {
+      background: var(--amber);
+      color: var(--walnut);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* Exterior Walnut Signboard Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(212, 162, 89, 0.16), transparent 55%),
+        linear-gradient(170deg, var(--walnut) 0%, var(--forest) 68%, var(--forest-mid) 100%);
+      color: var(--cream);
+      padding: 62px 0 68px;
+      text-align: center;
+      border-bottom: 4px solid var(--sage);
+    }
+    .sign-box {
+      display: inline-block;
+      border: 1px solid rgba(212, 162, 89, 0.45);
+      background: rgba(13, 29, 22, 0.55);
+      padding: 18px 34px;
+      border-radius: 4px;
+      margin-bottom: 22px;
+    }
+    .sign-title {
+      font-family: "Arial Narrow", Impact, "Segoe UI", sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      line-height: 1;
+      color: var(--cream);
+    }
+    .sign-sub {
+      font-size: 12px;
+      letter-spacing: 6px;
+      color: var(--amber);
+      margin-top: 8px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.3;
+      max-width: 650px;
+      margin: 0 auto 14px;
+      color: #ffffff;
+    }
+    .hero p {
+      color: #d8d1c3;
+      font-size: 16px;
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn-amber {
+      background: var(--amber);
+      color: var(--walnut);
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .btn-outline {
+      border: 1.5px solid var(--cream);
+      color: var(--cream);
+      padding: 11px 22px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-block;
+    }
+
+    /* Info Bar matching Sage Wall */
+    .info-bar {
+      background: var(--sage);
+      color: #ffffff;
+      padding: 16px 0;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    section { padding: 52px 0; }
+    .sec-title {
+      text-align: center;
+      font-size: 27px;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+    .sec-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 580px;
+      margin: 0 auto 30px;
+    }
+
+    /* Featured Event Banner (Candle Day) */
+    .event-section {
+      background: var(--walnut);
+      color: var(--cream);
+      padding: 46px 0;
+      border-top: 3px solid var(--amber);
+      border-bottom: 3px solid var(--amber);
+    }
+    .event-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--forest) 0%, #1c120d 100%);
+      border: 1px solid rgba(212, 162, 89, 0.55);
+      border-radius: 10px;
+      padding: 30px 24px;
+      text-align: center;
+    }
+    .event-date {
+      display: inline-block;
+      background: var(--amber);
+      color: var(--walnut);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .event-card h2 { font-size: 30px; color: var(--cream); margin-bottom: 8px; }
+    .event-card p { color: #d8d1c3; font-size: 15px; max-width: 540px; margin: 0 auto 22px; }
+
+    /* Menu Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .menu-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--sage);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 3px 12px rgba(43, 26, 18, 0.06);
+    }
+    .menu-card.featured { border-top-color: var(--amber); }
+    .tag {
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--forest);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .menu-card.featured .tag { background: #f8eed9; color: var(--walnut); }
+    .menu-card h3 { font-size: 19px; color: var(--walnut); margin-bottom: 8px; }
+    .menu-card p { font-size: 14px; color: var(--muted); }
+
+    /* Atmosphere Section */
+    .vibe-sec { background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .vibe-card {
+      background: var(--forest);
+      color: var(--cream);
+      border-radius: 8px;
+      padding: 24px;
+      border-bottom: 3px solid var(--amber);
+    }
+    .vibe-card h3 { color: var(--amber); font-size: 18px; margin-bottom: 8px; }
+    .vibe-card p { color: #d8d1c3; font-size: 14px; }
+
+    /* Visit & Hours */
+    .visit-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--walnut);
+      border-radius: 8px;
+      padding: 24px;
+    }
+    html[dir="rtl"] .visit-box { border-left: 1px solid var(--line); border-right: 5px solid var(--walnut); }
+    .visit-box h3 { color: var(--forest); font-size: 19px; margin-bottom: 10px; }
+    .visit-box p { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+    .visit-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-forest {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .btn-sage {
+      background: var(--sage);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* RSVP Form */
+    .form-box {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 26px;
+    }
+    label { display: block; font-weight: 700; font-size: 14px; color: var(--walnut); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #c9bfae;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-family: inherit;
+      font-size: 15px;
+      background: #fcfaf6;
+    }
+    #doneMsg {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--sage-soft);
+      color: var(--forest);
+      border: 1px solid var(--sage);
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    footer {
+      background: var(--forest);
+      color: #c8cfc9;
+      text-align: center;
+      padding: 26px 16px;
+      font-size: 13px;
+      border-top: 3px solid var(--amber);
+    }
+    footer a { color: var(--amber); font-weight: 700; }
+
+    @media (max-width: 600px) {
+      .sign-title { font-size: 38px; }
+      .hero h1 { font-size: 23px; }
+      .event-card h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-strip" data-en="Concept Preview built for Film Café · Final menu, prices, photos &amp; domain added upon approval" data-ar="نموذج تجريبي مخصص لفيلم كافيه · تُضاف القائمة الكاملة والأسعار والصور والدومين الرسمي عند الاعتماد">
+    Concept Preview built for Film Café · Final menu, prices, photos &amp; domain added upon approval
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="wordmark" data-en="FILM" data-ar="فيلم">FILM</span>
+        <span class="wordmark-sub" data-en="— CAFE —" data-ar="كافيه · مسقط">— CAFE —</span>
+      </div>
+      <div class="nav-right">
+        <button id="langToggle" class="lang-btn" type="button">العربية</button>
+        <a class="nav-cta" href="#rsvp" data-en="RSVP / Inquire" data-ar="حجز / استفسار">RSVP / Inquire</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <div class="sign-box">
+        <div class="sign-title" data-en="FILM" data-ar="فيلم">FILM</div>
+        <div class="sign-sub" data-en="— C A F E —" data-ar="كـافـيـه — الـعـذيـبـة">— C A F E —</div>
+      </div>
+      <div class="eyebrow" data-en="A Film Not Scripted · Azaiba, Muscat" data-ar="فيلم بلا سيناريو · العذيبة، مسقط">A Film Not Scripted · Azaiba, Muscat</div>
+      <h1 data-en="Specialty Coffee, House Kombucha &amp; Warm Quiet Evenings" data-ar="قهوة مختصة، كمبوتشا منزلية وأمسيات هادئة دافئة">Specialty Coffee, House Kombucha &amp; Warm Quiet Evenings</h1>
+      <p data-en="Timber counters, sage walls, an upright piano, a shelf full of books, and unhurried conversations — your neighborhood creative cafe in Azaiba." data-ar="ديكور خشبي دافئ، جدران زيتونية هادئة، بيانو ومكتبة كتب وأجواء سينمائية مميزة في قلب العذيبة.">
+        Timber counters, sage walls, an upright piano, a shelf full of books, and unhurried conversations — your neighborhood creative cafe in Azaiba.
+      </p>
+      <div class="cta-row">
+        <a class="btn-amber" href="#menu" data-en="Explore the Menu" data-ar="تصفح القائمة">Explore the Menu</a>
+        <a class="btn-outline" href="#events" data-en="Upcoming Event" data-ar="الفعالية القادمة">Upcoming Event</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-bar">
+    <div class="container info-grid">
+      <div data-en="Azaiba, Muscat · Oman" data-ar="العذيبة، مسقط · عُمان">Azaiba, Muscat · Oman</div>
+      <div data-en="Sat–Thu: 9:00 AM – 11:00 PM" data-ar="السبت–الخميس: 9:00 ص – 11:00 م">Sat–Thu: 9:00 AM – 11:00 PM</div>
+      <div data-en="Friday: 3:00 PM – 11:00 PM" data-ar="الجمعة: 3:00 م – 11:00 م">Friday: 3:00 PM – 11:00 PM</div>
+      <div data-en="House-Made Kombucha" data-ar="كمبوتشا منزلية طازجة">House-Made Kombucha</div>
+    </div>
+  </div>
+
+  <section id="events" class="event-section">
+    <div class="container">
+      <div class="event-card">
+        <div class="event-date" data-en="Featured Night · 29 Dec" data-ar="فعالية مميزة · 29 ديسمبر">Featured Night · 29 Dec</div>
+        <h2 data-en="Candle Day at Film Café" data-ar="يوم الشموع في فيلم كافيه">Candle Day at Film Café</h2>
+        <p data-en="Warm candlelight, live calm atmosphere, specialty pours, and crafted drinks. Reserve your inquiry early or stay updated for upcoming chapters." data-ar="أجواء الشموع الدافئة، موسيقى هادئة، قهوة مختصة ومشروباتنا الخاصة. احجز استفسارك مبكراً أو تابعنا للفعاليات القادمة.">
+          Warm candlelight, live calm atmosphere, specialty pours, and crafted drinks. Reserve your inquiry early or stay updated for upcoming chapters.
+        </p>
+        <a class="btn-amber" href="#rsvp" data-en="Request a Table / Event Info" data-ar="طلب حجز / تفاصيل الفعالية">Request a Table / Event Info</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="container">
+      <h2 class="sec-title" data-en="Crafted Drinks &amp; Pours" data-ar="مشروباتنا الخاصة">Crafted Drinks &amp; Pours</h2>
+      <p class="sec-sub" data-en="Full menu items and prices can be placed right here and updated anytime for seasonal drops." data-ar="يمكن إضافة القائمة الكاملة والأسعار هنا وتحديثها بسهولة مع كل موسم جديد.">
+        Full menu items and prices can be placed right here and updated anytime for seasonal drops.
+      </p>
+      <div class="grid-2">
+        <div class="menu-card featured">
+          <span class="tag" data-en="Signature" data-ar="الأشهر">Signature</span>
+          <h3 data-en="Film Café Kombucha" data-ar="كمبوتشا فيلم كافيه">Film Café Kombucha</h3>
+          <p data-en="Bottled in-house and served chilled — crisp, refreshing signature soft drink crafted in small batches." data-ar="كمبوتشا مُحضّرة منزلياً ومُقدّمة باردة في زجاجات فيلم كافيه الخاصة.">Bottled in-house and served chilled — crisp, refreshing signature soft drink crafted in small batches.</p>
+        </div>
+        <div class="menu-card">
+          <span class="tag" data-en="Hot &amp; Iced" data-ar="ساخن وبارد">Hot &amp; Iced</span>
+          <h3 data-en="Specialty Coffee &amp; V60" data-ar="قهوة مختصة وتقطير V60">Specialty Coffee &amp; V60</h3>
+          <p data-en="Hand-poured V60 drips, velvety lattes in stoneware cups, and chilled black brews." data-ar="قهوة مقطرة يدوياً ولاتيه بأكواب خزفية دافئة ومشروبات قهوة باردة منعشة.">Hand-poured V60 drips, velvety lattes in stoneware cups, and chilled black brews.</p>
+        </div>
+        <div class="menu-card">
+          <span class="tag" data-en="Slow Brew" data-ar="تقديم هادئ">Slow Brew</span>
+          <h3 data-en="Artisan Teapot Service" data-ar="إبريق الشاي الخاص">Artisan Teapot Service</h3>
+          <p data-en="Warm ceramic teapots served for sharing over quiet reading or a game of chess." data-ar="أباريق شاي خزفية دافئة مثالية للمشاركة مع القراءة أو الشطرنج.">Warm ceramic teapots served for sharing over quiet reading or a game of chess.</p>
+        </div>
+        <div class="menu-card featured">
+          <span class="tag" data-en="Seasonal Drop" data-ar="إصدار موسمي">Seasonal Drop</span>
+          <h3 data-en="New &amp; Cold Creations" data-ar="جديدنا والمشروبات الباردة">New &amp; Cold Creations</h3>
+          <p data-en="Limited-release chilled fruit infusions and citrus specials featured on our Instagram." data-ar="إصدارات باردة وموسمية محدودة بنكهات الفواكه والحمضيات كما في حسابنا على إنستغرام.">Limited-release chilled fruit infusions and citrus specials featured on our Instagram.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vibe-sec">
+    <div class="container">
+      <h2 class="sec-title" data-en="Inside Film Café" data-ar="أجواء فيلم كافيه">Inside Film Café</h2>
+      <p class="sec-sub" data-en="A space built for readers, creatives, music lovers, and unscripted evenings." data-ar="مساحة صُمّمت لعشّاق القراءة والإبداع والموسيقى والأحاديث العفوية.">
+        A space built for readers, creatives, music lovers, and unscripted evenings.
+      </p>
+      <div class="grid-2">
+        <div class="vibe-card">
+          <h3 data-en="The Piano &amp; Library Corner" data-ar="ركن البيانو والمكتبة">The Piano &amp; Library Corner</h3>
+          <p data-en="An upright wooden piano, curated bookshelves, soft lamp lighting, and timeless timber seating." data-ar="بيانو خشبي كلاسيكي، مكتبة مليئة بالكتب، إضاءة دافئة ومقاعد خشبية مريحة.">An upright wooden piano, curated bookshelves, soft lamp lighting, and timeless timber seating.</p>
+        </div>
+        <div class="vibe-card">
+          <h3 data-en="Community Nights &amp; Gatherings" data-ar="أمسيات وفعاليات خاصة">Community Nights &amp; Gatherings</h3>
+          <p data-en="From Candle Day to intimate creative meetups — showcase every upcoming chapter right on your website." data-ar="من يوم الشموع إلى اللقاءات الإبداعية — اعرض كل فعالية قادمة مباشرة على موقعك.">From Candle Day to intimate creative meetups — showcase every upcoming chapter right on your website.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="container">
+      <div class="grid-2">
+        <div class="visit-box">
+          <h3 data-en="Location &amp; Opening Hours" data-ar="الموقع وأوقات العمل">Location &amp; Opening Hours</h3>
+          <p><strong data-en="Area:" data-ar="الموقع:">Area:</strong> <span data-en="Azaiba, Muscat, Oman" data-ar="العذيبة، مسقط، عُمان">Azaiba, Muscat, Oman</span></p>
+          <p><strong data-en="Daily:" data-ar="السبت – الخميس:">Daily:</strong> <span data-en="9:00 AM – 11:00 PM" data-ar="9:00 صباحاً – 11:00 مساءً">9:00 AM – 11:00 PM</span></p>
+          <p><strong data-en="Friday:" data-ar="الجمعة:">Friday:</strong> <span data-en="3:00 PM – 11:00 PM" data-ar="3:00 مساءً – 11:00 مساءً">3:00 PM – 11:00 PM</span></p>
+          <div class="visit-btns">
+            <a class="btn-forest" href="https://www.google.com/maps/search/?api=1&query=Film+Cafe+Azaiba+Muscat+Oman" target="_blank" rel="noopener" data-en="Open Google Maps" data-ar="افتح خرائط جوجل">Open Google Maps</a>
+            <a class="btn-sage" href="https://www.instagram.com/filmcafe.om/" target="_blank" rel="noopener" data-en="Instagram DM" data-ar="رسالة إنستغرام">Instagram DM</a>
+          </div>
+        </div>
+        <div class="visit-box">
+          <h3 data-en="Why Visitors Love It" data-ar="معلومات سريعة">Why Visitors Love It</h3>
+          <p data-en="• House-made bottled Kombucha available in-cafe" data-ar="• كمبوتشا منزلية معبأة متوفرة داخل الكافيه">• House-made bottled Kombucha available in-cafe</p>
+          <p data-en="• Quiet timber &amp; sage interior ideal for reading or working" data-ar="• أجواء هادئة بألوان الخشب والزيتوني مناسبة للقراءة أو العمل">• Quiet timber &amp; sage interior ideal for reading or working</p>
+          <p data-en="• Direct link ready for Google Business Profile &amp; IG Bio" data-ar="• جاهز للربط مباشرة مع خرائط جوجل وحساب إنستغرام">• Direct link ready for Google Business Profile &amp; IG Bio</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp" style="background: var(--sage-soft);">
+    <div class="container">
+      <h2 class="sec-title" data-en="Event RSVP &amp; Inquiries" data-ar="التسجيل للفعاليات والاستفسارات">Event RSVP &amp; Inquiries</h2>
+      <p class="sec-sub" data-en="Reserve interest for Candle Day, private bookings, or bulk Kombucha orders." data-ar="سجّل اهتمامك بيوم الشموع أو الحجوزات الخاصة أو طلبات الكمبوتشا بالجملة.">
+        Reserve interest for Candle Day, private bookings, or bulk Kombucha orders.
+      </p>
+      <div class="form-box">
+        <form id="rsvpForm">
+          <label for="fname" data-en="Your Name" data-ar="الاسم">Your Name</label>
+          <input id="fname" type="text" required>
+          <label for="fcontact" data-en="WhatsApp or Instagram Handle" data-ar="رقم الواتساب أو حساب إنستغرام">WhatsApp or Instagram Handle</label>
+          <input id="fcontact" type="text" required>
+          <label for="ftype" data-en="Inquiry Type" data-ar="نوع الطلب">Inquiry Type</label>
+          <select id="ftype">
+            <option value="event" data-en="Candle Day — 29 Dec Event" data-ar="يوم الشموع — فعالية 29 ديسمبر">Candle Day — 29 Dec Event</option>
+            <option value="kombucha" data-en="Bulk Kombucha Order" data-ar="طلب كمبوتشا بالجملة">Bulk Kombucha Order</option>
+            <option value="private" data-en="Private Gathering / General" data-ar="مناسبة خاصة / استفسار عام">Private Gathering / General</option>
+          </select>
+          <label for="fnotes" data-en="Message / Guests" data-ar="التفاصيل / عدد الأشخاص">Message / Guests</label>
+          <textarea id="fnotes" rows="3" required></textarea>
+          <button type="submit" class="btn-amber" style="width:100%;" data-en="Send Request" data-ar="إرسال الطلب">Send Request</button>
+        </form>
+        <div id="doneMsg" data-en="Preview Mode: On the live site, this form sends directly to Film Café's WhatsApp or email." data-ar="وضع المعاينة: في الموقع الرسمي يصل هذا الطلب مباشرة إلى واتساب أو البريد الإلكتروني لفيلم كافيه.">
+          Preview Mode: On the live site, this form sends directly to Film Café's WhatsApp or email.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div style="margin-bottom: 6px;">
+        <a href="https://www.instagram.com/filmcafe.om/" target="_blank" rel="noopener">@filmcafe.om</a>
+        &nbsp;&middot;&nbsp;
+        <span data-en="A Film Not Scripted" data-ar="فيلم بلا سيناريو">A Film Not Scripted</span>
+      </div>
+      <div data-en="&copy; 2026 Film Café · Azaiba, Muscat, Oman" data-ar="&copy; 2026 فيلم كافيه · العذيبة، مسقط، عُمان">&copy; 2026 Film Café · Azaiba, Muscat, Oman</div>
+    </div>
+  </footer>
+
+  <script>
+    var currentLang = "en";
+    var langBtn = document.getElementById("langToggle");
+
+    langBtn.addEventListener("click", function () {
+      currentLang = currentLang === "en" ? "ar" : "en";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      langBtn.textContent = currentLang === "en" ? "العربية" : "English";
+
+      var nodes = document.querySelectorAll("[data-en][data-ar]");
+      for (var i = 0; i < nodes.length; i++) {
+        nodes[i].innerHTML = nodes[i].getAttribute("data-" + currentLang);
+      }
+    });
+
+    document.getElementById("rsvpForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("doneMsg").style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
